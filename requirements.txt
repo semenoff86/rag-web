@@ -1,0 +1,31 @@
+# Основные зависимости для RAG-ассистента
+
+# OpenAI-совместимый клиент (используется с ProxyAPI)
+openai>=1.12.0
+
+# ChromaDB для локального векторного хранилища
+chromadb>=0.4.22
+
+# Загрузка переменных окружения из .env файла
+python-dotenv>=1.0.0
+
+# Backend
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+
+# Documents
+pypdf>=4.0.0
+
+# Frontend
+streamlit>=1.32.0
+
+# HTTP client
+requests>=2.32.0
+
+# Multipart form-data (нужно FastAPI для UploadFile)
+python-multipart>=0.0.9
+
+# Optional local embeddings (sentence-transformers)
+sentence-transformers>=2.7.0
+
