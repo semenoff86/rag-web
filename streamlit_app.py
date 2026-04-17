@@ -73,8 +73,7 @@ def inject_css() -> None:
           --assistant-bg: rgba(31, 41, 55, 0.85);
         }
 
-        .stApp { background: transparent; color: var(--text); }
-        .rag-root { background: var(--bg-gradient); min-height: 100vh; padding: 14px 10px 0; }
+        .stApp { background: var(--bg-gradient); color: var(--text); min-height: 100vh; }
 
         .glass {
           backdrop-filter: blur(18px);
@@ -191,7 +190,6 @@ def main() -> None:
         st.session_state.config = None
 
     if not st.session_state.authenticated:
-        st.markdown('<div class="rag-root">', unsafe_allow_html=True)
         st.markdown('<div class="glass" style="max-width:520px;margin:0 auto;padding:18px;">', unsafe_allow_html=True)
         st.markdown("### Вход в RAG Web Assistant")
 
@@ -222,10 +220,7 @@ def main() -> None:
                 st.error(f"Ошибка авторизации: {e}")
 
         st.markdown("</div>", unsafe_allow_html=True)
-        st.markdown("</div>", unsafe_allow_html=True)
         st.stop()
-
-    st.markdown('<div class="rag-root">', unsafe_allow_html=True)
 
     # --- Sidebar ---
     with st.sidebar:
@@ -354,17 +349,17 @@ def main() -> None:
     col_left, col_right = st.columns([8, 2])
 
     with col_left:
-        st.markdown('<div class="glass titlebar">', unsafe_allow_html=True)
         st.markdown(
             """
-            <div>
-              <div style="font-size:1.1rem; font-weight:700;">RAG Assistant</div>
-              <div style="font-size:0.85rem; color: rgba(229,231,235,0.72);">FastAPI + Streamlit</div>
+            <div class="glass titlebar">
+              <div>
+                <div style="font-size:1.1rem; font-weight:700;">RAG Assistant</div>
+                <div style="font-size:0.85rem; color: rgba(229,231,235,0.72);">FastAPI + Streamlit</div>
+              </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        st.markdown("</div>", unsafe_allow_html=True)
 
         with st.container():
             if not st.session_state.messages:
@@ -382,7 +377,6 @@ def main() -> None:
                     unsafe_allow_html=True,
                 )
             else:
-                st.markdown('<div class="chat-scroll">', unsafe_allow_html=True)
                 for msg in st.session_state.messages:
                     role = msg["role"]
                     content = msg["content"]
@@ -405,7 +399,6 @@ def main() -> None:
                         """,
                         unsafe_allow_html=True,
                     )
-                st.markdown("</div>", unsafe_allow_html=True)
 
         st.markdown("<hr style='opacity:0.15'/>", unsafe_allow_html=True)
 
@@ -467,9 +460,6 @@ def main() -> None:
         st.markdown("### Подсказки")
         st.markdown("- Загрузите документы в правой панели.\n- Настройте `chunk_size`, `top_k`, `temperature`.\n- Задайте вопрос в чате.")
         st.markdown("</div>", unsafe_allow_html=True)
-
-    st.markdown("</div>", unsafe_allow_html=True)
-
 
 if __name__ == "__main__":
     main()
